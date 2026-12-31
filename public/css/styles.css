@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f1ea;
+    color: #1d2433;
+    line-height: 1.5;
+}
+
+a { color: #0f6e6b; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+
+.site-header {
+    background: #12343b;
+    color: white;
+    padding: 16px 0;
+}
+
+.header-inner, .heading-row, .actions, .site-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.header-inner, .heading-row { justify-content: space-between; }
+
+.brand { color: white; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.brand span { color: #7ddecf; }
+
+.site-nav a { color: #e7f4f2; text-decoration: none; }
+.site-nav a:hover { color: white; }
+
+.page { padding: 28px 0 48px; }
+
+.hero { margin-bottom: 24px; }
+.hero h1 { font-size: 2rem; margin-bottom: 8px; }
+.hero p, .empty { color: #526070; }
+
+.btn {
+    display: inline-block;
+    background: #0f6e6b;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+}
+
+.btn:hover { background: #0b5856; text-decoration: none; }
+.btn-small { padding: 7px 10px; font-size: 0.9rem; }
+.btn-danger { background: #b42318; }
+.btn-danger:hover { background: #8f1c14; }
+
+.filters-bar, .stack-form, .panel, .card, .detail {
+    background: white;
+    border: 1px solid #e2ddd2;
+    border-radius: 12px;
+}
+
+.filters-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 22px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #cfc8ba;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font: inherit;
+    background: white;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.detail, .panel, .stack-form { padding: 18px; }
+.card { padding: 0; overflow: hidden; }
+.card-body { padding: 18px; }
+.card h2 { font-size: 1.15rem; margin: 8px 0; }
+.detail h1 { margin: 8px 0 12px; }
+
+.card-image, .detail-image, .form-preview, .table-image {
+    display: block;
+    object-fit: cover;
+    background: #e7e1d6;
+}
+
+.card-image { width: 100%; height: 170px; }
+.detail-image { width: 100%; height: 320px; border-radius: 10px; margin-bottom: 16px; }
+.form-preview { width: 100%; max-width: 360px; height: 180px; border-radius: 8px; }
+.table-image { width: 88px; height: 58px; border-radius: 6px; }
+
+.badge {
+    display: inline-block;
+    background: #e5f4f2;
+    color: #0f6e6b;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.meta { list-style: none; margin: 12px 0; color: #3d4a5c; }
+.meta li { margin-bottom: 4px; }
+
+.stack-form { display: grid; gap: 8px; max-width: 640px; }
+.stack-form fieldset { border: 1px solid #e2ddd2; border-radius: 8px; padding: 12px; }
+.checkbox { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.checkbox input { width: auto; }
+
+.table-wrap { overflow-x: auto; background: white; border-radius: 12px; border: 1px solid #e2ddd2; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #eee7db; vertical-align: top; }
+th { background: #f7f4ee; font-size: 0.85rem; }
+
+.panel { margin-bottom: 20px; }
+.panel h2 { margin-bottom: 12px; }
+
+.alert, .alert-success, .alert-error {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+.alert-success { background: #e5f6ec; color: #17663a; }
+.alert-error, .field-error { color: #b42318; }
+.field-error { display: block; font-size: 0.9rem; }
+
+.site-footer { padding: 20px 0 32px; color: #667085; }
+
+@media (max-width: 800px) {
+    .filters-bar { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.6rem; }
+    .site-header { padding: 14px 0; }
+}

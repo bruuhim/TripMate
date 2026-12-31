@@ -1,0 +1,37 @@
+# Start the three project services with: docker compose up --build
+services:
+  # PHP website: http://localhost:8080
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      # The project folder is shared with the container.
+      - .:/var/www/html
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+  # PostgreSQL database
+  db:
+    image: postgres:16
+    env_file:
+      - .env
+    volumes:
+      - tripmate_db_data:/var/lib/postgresql/data
+      - ./database/sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+
+  # Database admin UI: http://localhost:8081
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    ports:
+      - "8081:80"
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+# The volume preserves data when containers stop.
+volumes:
+  tripmate_db_data:
